@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Track your daily calories with Winter Arc">
+    <meta name="theme-color" content="#0f172a">
+    <title>Winter Arc</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="icon-192.png">
+</head>
+<body>
+    <div id="snow-container"></div>
+    <div class="container">
+        <header>
+            <h1>❄️ Winter Arc</h1>
+            <div class="date-display" id="dateDisplay"></div>
+        </header>
+
+        <div class="stats-card">
+            <div class="stat">
+                <div class="stat-label">Total Calories</div>
+                <div class="stat-value" id="totalCalories">0</div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">Items</div>
+                <div class="stat-value" id="itemCount">0</div>
+            </div>
+        </div>
+
+        <div class="add-food-section">
+            <h2>Add Food Item</h2>
+            <form id="foodForm">
+                <div class="form-group">
+                    <label for="foodName">Food Name</label>
+                    <input 
+                        type="text" 
+                        id="foodName" 
+                        placeholder="e.g., Apple, Chicken Breast"
+                        required
+                        autocomplete="off"
+                    >
+                </div>
+                <div class="form-group">
+                    <label for="calories">Calories</label>
+                    <input 
+                        type="number" 
+                        id="calories" 
+                        placeholder="e.g., 100"
+                        min="0"
+                        step="1"
+                        required
+                    >
+                </div>
+                <button type="submit" class="btn btn-primary">Add Food</button>
+            </form>
+        </div>
+
+        <div class="food-list-section">
+            <h2>Today's Foods</h2>
+            <div id="foodList" class="food-list">
+                <div class="empty-state" id="emptyState">
+                    <p>No food items added yet.</p>
+                    <p class="empty-hint">Add your first food item above!</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button id="clearAllBtn" class="btn btn-secondary" style="display: none;">Clear All</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="snow.js"></script>
+    <script>
+        // Register service worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('service-worker.js')
+                    .then(reg => console.log('Service Worker registered'))
+                    .catch(err => console.log('Service Worker registration failed'));
+            });
+        }
+    </script>
+</body>
+</html>
